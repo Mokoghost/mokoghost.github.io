@@ -8,11 +8,11 @@ middle_name:
 last_name: Xie
 email: mokoghost@gmail.com
 openreview_url: "https://openreview.net/profile?id=~Pengyang_Xie1"
-description: Pengyang Xie (谢朋洋), Senior Research Engineer at Alibaba in Hangzhou. Research on multimodal language models, representation learning and brain-computer interfaces.
+description: Pengyang Xie (谢朋洋), Senior Research Engineer at Alibaba in Hangzhou. Applying large language models, especially multimodal models, to e-commerce.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Pengyang Xie, 谢朋洋, Alibaba, multimodal learning, CIM-Embed, AnchorCredit
+keywords: Pengyang Xie, 谢朋洋, Alibaba, e-commerce, multimodal language models, CIM-Embed, AnchorCredit
 
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: Peri.jpg  # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -60,7 +60,7 @@ max_width: 800px
 # Display links to the page with a preview object on social media.
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: https://mokoghost.github.io/assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
+og_image: https://mokoghost.github.io/assets/img/pengyang.webp # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration

@@ -1,14 +1,17 @@
 - year: 2023 – 2026
+  logo: alibaba
   institution: Alibaba Group
-  role: AIDC Tech · Multimodal language models
+  role: Senior Research Engineer, AIDC Tech
   location: Hangzhou, China
-  detail: Research on multimodal embeddings, structured generation and reinforcement learning with verifiable rewards.
+  detail: Applications of large language models in e-commerce, with an emphasis on multimodal models.
 - year: 2022 – 2023
+  logo: imperial
   institution: Imperial College London
   role: MRes in Artificial Intelligence and Machine Learning
   location: London, UK
   detail: Studied the relationship between self-supervised pretraining and unsupervised learning under the supervision of Yingzhen Li.
-- year: 2022
+- year: 2018 – 2022
+  logo: buaa
   institution: Beihang University
   role: BEng in Computer Science and Technology
   location: Beijing, China

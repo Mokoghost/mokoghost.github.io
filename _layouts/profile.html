@@ -37,6 +37,20 @@
     </nav>
   </header>
   <main id="main">{{ content }}</main>
+  {% if content contains 'class="figure"' %}
+  <dialog id="figures" aria-label="Paper figures">
+    <figure>
+      <form method="dialog">
+        <button type="button" data-index="0">Fig. 1 · Overview</button>
+        <button type="button" data-index="1">Fig. 2 · Method</button>
+        <button aria-label="Close figures">×</button>
+      </form>
+      <img alt="" aria-describedby="caption">
+      <figcaption id="caption" aria-live="polite"></figcaption>
+    </figure>
+  </dialog>
+  <script src="{{ '/assets/js/figures.js' | relative_url }}" defer></script>
+  {% endif %}
   <footer>
     <span>© {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</span>
     <a href="#top">Back to top ↑</a>

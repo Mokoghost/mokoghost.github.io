@@ -7,12 +7,7 @@ layout: profile
     <a class="download" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}">Download PDF ↓</a>
   </div>
   <p class="role">Senior Research Engineer at Alibaba · Hangzhou, China</p>
-  <div class="contacts">
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-    <a href="{{ site.url }}">mokoghost.github.io</a>
-    <a href="{{ site.openreview_url }}">OpenReview</a>
-    <a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a>
-  </div>
+  {% include contacts.html cv=true %}
   <section>
     <h2>Experience &amp; education</h2>
     {% include background.html details=true %}

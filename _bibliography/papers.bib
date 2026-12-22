@@ -5,11 +5,15 @@
   author = {Li, Gen and Xie, Pengyang and Xiao, Xiao and Tong, Chuanzhi and Ji, Ziyang and Xu, Zhigang and Bai, Huiwen and Xing, Zihao and Zhou, Yanxiang and Yuan, Yifei and Wang, Xiaoqing},
   year = {2026},
   month = nov,
+  code = {https://github.com/AlibabaResearch/anchorcredit},
   eprint = {2611.30881},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2611.30881},
-  abstract = {When a model predicts several product attributes at once, a mistake on one attribute can penalize a correct answer on another. AnchorCredit assigns credit separately to each part of the output.},
-  preview = {credit.svg},
+  abstract = {We use attention to trace each output field back to the reasoning that produced it, so each reward can guide the relevant steps.},
+  preview = {anchorcredit},
+  corresponding = {Pengyang Xie},
+  overview = {A shared penalty can discourage correct reasoning about a mug. AnchorCredit separates the feedback for weight, dimensions and foldability.},
+  method = {Attention links reasoning sentences to output fields before rewards are assigned to tokens.},
   selected = {true}
 }
 
@@ -21,7 +25,10 @@
   eprint = {2610.21805},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2610.21805},
-  abstract = {The same products can be grouped by color, material, or both. CIM-Embed learns to combine a product image, its description and a grouping instruction into a single embedding.},
-  preview = {clusters.svg},
+  abstract = {We train an encoder to group the same products in different ways as the instruction changes, without specifying the number of clusters.},
+  preview = {cim-embed},
+  corresponding = {Pengyang Xie},
+  overview = {The same eight faucets grouped by color, handle type or both.},
+  method = {CIM-Embed training with supervised contrastive learning and inference with HDBSCAN.},
   selected = {true}
 }

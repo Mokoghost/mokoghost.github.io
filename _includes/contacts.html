@@ -1,0 +1,8 @@
+<div class="contacts">
+  <a href="mailto:{{ site.email }}"><img src="{{ '/assets/img/marks/email.svg' | relative_url }}" alt="">{% if include.cv %}{{ site.email }}{% else %}Email{% endif %}</a>
+  <a href="{{ site.openreview_url }}"><img src="{{ '/assets/img/marks/openreview.png' | relative_url }}" alt="">OpenReview</a>
+  <a href="https://orcid.org/{{ site.orcid_id }}"><img src="{{ '/assets/img/marks/orcid.svg' | relative_url }}" alt="">ORCID</a>
+  <a href="https://github.com/{{ site.github_username }}"><img src="{{ '/assets/img/marks/github.svg' | relative_url }}" alt="">GitHub</a>
+  <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/"><img src="{{ '/assets/img/marks/linkedin.svg' | relative_url }}" alt="">LinkedIn</a>
+  {% if include.cv %}<a class="print-site" href="{{ site.url }}">mokoghost.github.io</a>{% endif %}
+</div>

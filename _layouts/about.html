@@ -2,20 +2,12 @@
 layout: profile
 ---
 <section class="intro" aria-labelledby="name">
-  <div class="identity">
-    <h1 id="name">{{ site.first_name }} {{ site.last_name }}</h1>
-    <p class="role">Senior Research Engineer at Alibaba</p>
-    <p class="location">Hangzhou, China</p>
+  <div class="portrait">
+    <img src="{{ '/assets/img/pengyang.webp' | relative_url }}" alt="Pengyang Xie" width="2200" height="1467">
   </div>
-  <img class="portrait" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Pengyang Xie" width="1810" height="1789">
+  <h1 id="name">{{ site.first_name }} {{ site.last_name }}</h1>
   <div class="bio">{{ content }}</div>
-  <div class="contacts">
-    <a href="mailto:{{ site.email }}">Email</a>
-    <a href="{{ site.openreview_url }}">OpenReview</a>
-    <a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a>
-    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
-    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
-  </div>
+  {% include contacts.html %}
 </section>
 <section id="research">
   <h2>Selected research</h2>

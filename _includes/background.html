@@ -1,11 +1,11 @@
 {% for item in site.data.cv %}
   <article class="entry">
-    <span class="year">{{ item.year }}</span>
-    <div>
+    <span class="institution {{ item.logo }}"><img src="{{ item.logo | prepend: '/assets/img/marks/' | append: '.png' | relative_url }}" alt=""></span>
+    <div class="place">
       <h3>{{ item.institution }}</h3>
       <p>{{ item.role }}</p>
       {% if include.details %}<p>{{ item.detail }}</p>{% endif %}
     </div>
-    <span class="city">{{ item.location }}</span>
+    <div class="dates"><span>{{ item.year }}</span><span>{{ item.location }}</span></div>
   </article>
 {% endfor %}
