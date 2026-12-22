@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="172" viewBox="0 0 252 172">
+  <rect width="252" height="172" fill="#e2eeea"/>
+  <defs>
+    <g id="row">
+      <rect width="66" height="12" rx="4" fill="#fff"/>
+      <path stroke="#78a598" stroke-width="3" stroke-linecap="round" d="M6 6h13m6 0h21m6 0h7"/>
+    </g>
+    <g id="yes">
+      <circle r="10" fill="#147d70"/>
+      <path d="m-4 0 3 3 5-6" stroke="white" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#127568" stroke-width="2">
+    <path d="M78 30C113 30 114 45 149 45M78 53C118 53 117 45 149 45M78 122C118 122 117 127 149 127M78 145C118 145 117 127 149 127"/>
+    <path d="M78 76C121 76 116 86 149 86M78 99C118 99 120 86 149 86" stroke="#d47851"/>
+    <path d="M78 53C125 53 114 127 149 127M78 122C118 122 126 45 149 45" opacity=".32" stroke-dasharray="3 3"/>
+  </g>
+  <g transform="translate(18 24)">
+    <use href="#row"/><use href="#row" y="23"/><use href="#row" y="46"/>
+    <use href="#row" y="69"/><use href="#row" y="92"/><use href="#row" y="115"/>
+  </g>
+  <g fill="#147d70">
+    <rect x="145" y="36" width="51" height="18" rx="5"/>
+    <rect x="145" y="77" width="51" height="18" rx="5" fill="#cf7149"/>
+    <rect x="145" y="118" width="51" height="18" rx="5"/>
+  </g>
+  <g stroke="white" stroke-width="3" stroke-linecap="round"><path d="M153 45h10m6 0h18m-34 41h20m6 0h8m-34 41h7m6 0h21"/></g>
+  <use href="#yes" x="220" y="45"/><use href="#yes" x="220" y="127"/>
+  <circle cx="220" cy="86" r="10" fill="#cf7149"/>
+  <path d="m217 83 6 6m0-6-6 6" stroke="white" stroke-width="2"/>
+</svg>

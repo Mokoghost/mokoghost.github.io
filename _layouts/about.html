@@ -1,66 +1,27 @@
 ---
-layout: default
+layout: profile
 ---
-
-<!-- about.html -->
-      <div class="post">
-        <header class="post-header">
-          <h1 class="post-title">
-           {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
-          </h1>
-          <p class="desc">{{ page.subtitle }}</p>
-        </header>
-
-        <article>
-          {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-            {%- if page.profile.image %}
-              {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
-
-              {% if page.profile.image_circular %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-              {% else %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-              {% endif %}
-
-              {% include figure.html 
-              path=profile_image_path 
-              class=profile_image_class
-              alt=page.profile.image -%}
-            {% endif -%}
-            {%- if page.profile.address %}
-            <div class="address">
-              {{ page.profile.address }}
-            </div>
-            {%- endif %}
-          </div>
-          {%- endif %}
-
-          <div class="clearfix">
-            {{ content }}
-          </div>
-
-          {% if page.news -%}
-          <!-- News -->
-          {%- include news.html %}
-          {%- endif %}
-          {% if page.selected_papers -%}
-            <!-- Selected papers -->
-            {%- include selected_papers.html %}
-          {%- endif %}
-          {%- if page.social %}
-          <!-- Social -->
-          <div class="social">
-            <div class="contact-icons">
-            {% include social.html %}
-            </div>
-
-            <div class="contact-note">
-              {{ site.contact_note }}
-            </div>
-            
-          </div>
-          {%- endif %}
-        </article>
-
-</div>
+<section class="intro" aria-labelledby="name">
+  <div class="identity">
+    <h1 id="name">{{ site.first_name }} {{ site.last_name }}</h1>
+    <p class="role">Senior Research Engineer at Alibaba</p>
+    <p class="location">Hangzhou, China</p>
+  </div>
+  <img class="portrait" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Pengyang Xie" width="1810" height="1789">
+  <div class="bio">{{ content }}</div>
+  <div class="contacts">
+    <a href="mailto:{{ site.email }}">Email</a>
+    <a href="{{ site.openreview_url }}">OpenReview</a>
+    <a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a>
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+  </div>
+</section>
+<section id="research">
+  <h2>Selected research</h2>
+  {% include selected_papers.html %}
+</section>
+<section id="background">
+  <h2>Background</h2>
+  {% include background.html %}
+</section>

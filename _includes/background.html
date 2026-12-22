@@ -1,0 +1,11 @@
+{% for item in site.data.cv %}
+  <article class="entry">
+    <span class="year">{{ item.year }}</span>
+    <div>
+      <h3>{{ item.institution }}</h3>
+      <p>{{ item.role }}</p>
+      {% if include.details %}<p>{{ item.detail }}</p>{% endif %}
+    </div>
+    <span class="city">{{ item.location }}</span>
+  </article>
+{% endfor %}

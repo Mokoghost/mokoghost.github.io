@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fcfbf7, #151c1c);
+  --ink: light-dark(#162e2c, #f1f4ef);
+  --text: light-dark(#364744, #c6d3d0);
+  --muted: light-dark(#5d6c67, #a5b6b3);
+  --line: light-dark(#d8dfd9, #374847);
+  --accent: light-dark(#006e61, #83d6c8);
+  --serif: Georgia, "Times New Roman", serif;
+  scroll-padding: 1.5rem;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  width: min(948px, 88%);
+  font: 17px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover, button:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip:not(:focus) { position: absolute; left: -100vw; }
+.mast, nav, .signature, footer, .contacts, .section-head, .paper-links {
+  display: flex;
+  align-items: center;
+}
+.mast, footer, .section-head { justify-content: space-between; }
+.mast { min-height: 88px; border-bottom: 1px solid var(--line); }
+.signature { gap: 12px; font: 600 19px var(--serif); letter-spacing: .13em; }
+.signature svg { color: var(--accent); }
+.mast a, h3 a, footer a { text-decoration: none; color: var(--ink); }
+.mast a:hover, h3 a:hover, footer a:hover, [aria-current=page] { color: var(--accent); text-decoration: underline; }
+nav { gap: 30px; font-size: 15px; font-weight: 500; }
+button { cursor: pointer; border: 0; color: var(--text); background: none; padding: 9px; margin-right: -9px; }
+button svg { display: block; }
+[aria-pressed=true] .moon, [aria-pressed=false] .sun { display: none; }
+main { margin: 64px 0; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font: 400 clamp(42px, 6vw, 70px)/1.1 var(--serif); letter-spacing: -.05em; color: var(--ink); }
+h2 { font-size: 36px; letter-spacing: -.035em; margin-bottom: 30px; }
+h3 { font-size: 20px; line-height: 1.35; letter-spacing: -.022em; color: var(--ink); font-weight: 600; }
+section:not(.intro), footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 36px; }
+.intro { display: grid; grid-template-columns: 1fr 31%; column-gap: 8%; align-items: center; }
+.role { text-wrap: balance; font-size: 20px; color: var(--accent); margin-top: 10px; font-weight: 500; }
+.location, .city, .year, .authors, footer { color: var(--muted); font-size: 15px; }
+.portrait { grid-column: 2; grid-row: 1 / 4; width: 100%; height: auto; border-radius: 16px; }
+.bio a { white-space: nowrap; }
+.bio p, main > p { margin-top: 16px; }
+.contacts, .paper-links { flex-wrap: wrap; gap: 10px 24px; font-size: 15px; font-weight: 600; }
+.contacts { margin-top: 24px; }
+.contacts a, .paper-links a { text-decoration: none; }
+.contacts a::after { content: " ↗"; font-weight: 400; font-size: .85em; }
+.contacts a:hover, .paper-links a:hover { text-decoration: underline; }
+.bibliography { list-style: none; padding: 0; margin: 0; }
+main > h1 + .bibliography { margin-top: 42px; }
+.bibliography li + li { margin-top: 36px; }
+.paper { display: grid; grid-template-columns: 25% 1fr; gap: 4%; }
+.paper img { width: 100%; height: auto; border-radius: 10px; }
+.label { font: 600 12px/1.5 ui-monospace, monospace; letter-spacing: .08em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+.authors, .summary, .paper-links { margin-top: 8px; line-height: 1.5; }
+.authors strong { color: var(--ink); }
+.summary { font-size: 16px; }
+.entry { display: grid; grid-template-columns: 18% 1fr auto; column-gap: 2%; }
+.entry + .entry { margin-top: 26px; }
+.entry p { margin-top: 3px; font-size: 16px; }
+.entry p + p { color: var(--muted); }
+.year { font-variant-numeric: tabular-nums; }
+footer { padding: 24px 0 44px; }
+.cv h1 { font-size: 52px; }
+.cv .paper { display: block; }
+.cv .paper img { display: none; }
+@media (max-width: 800px) {
+  .intro { grid-template-columns: 1fr 25%; column-gap: 4%; }
+  .portrait { grid-row: 1; }
+  .bio, .contacts { grid-column: 1 / -1; }
+  .city { grid-column: 2; }
+  .entry { grid-template-columns: 23% 1fr; }
+}
+@media (max-width: 620px) {
+  body { width: 90%; font-size: 16px; }
+  .mast { min-height: 68px; }
+  .signature span { display: none; }
+  .signature svg { width: 35px; }
+  nav { font-size: 14px; gap: clamp(10px, 4vw, 22px); }
+  main { margin: 36px 0; }
+  .intro { grid-template-columns: 1fr 26%; }
+  h1, .cv h1 { font-size: clamp(30px, 8vw, 42px); }
+  h2 { font-size: 30px; margin-bottom: 22px; }
+  h3 { font-size: 18px; }
+  .role { font-size: 16px; line-height: 1.4; margin: 8px 0 4px; }
+  .portrait { border-radius: 10px; }
+  .contacts { gap: 10px 14px; font-size: 14px; }
+  .contacts a::after { content: none; }
+  .contacts a { padding-block: 4px; }
+  section:not(.intro), footer { margin-top: 36px; padding-top: 26px; }
+  .paper, .entry { display: block; }
+  .paper img { width: min(100%, 300px); display: block; margin: 0 auto 18px; }
+  .year { display: block; margin-bottom: 4px; }
+  .section-head { flex-wrap: wrap; gap: 10px; }
+  .download, footer { font-size: 14px; }
+}
+@page { size: A4; margin: 17mm; }
+@media (max-width: 365px) {
+  .intro .contacts { font-size: 13px; gap: 8px; justify-content: space-between; }
+}
+@media print {
+  :root, :root[data-theme] { color-scheme: light; --bg: white; }
+  body { width: 100%; font-size: 10pt; }
+  main { margin: 0; }
+  .mast, footer, .skip, .download, .paper-links { display: none; }
+  .cv h1 { font-size: 34pt; }
+  .role { font-size: 13pt; margin-top: 4pt; }
+  .contacts { margin-top: 5pt; }
+  .contacts a::after { content: none; }
+  section:not(.intro) { margin-top: 19pt; padding-top: 14pt; }
+  h2 { font-size: 20pt; margin-bottom: 13pt; }
+  h3 { font-size: 12pt; }
+  .cv p:not(.role), .contacts, .city, .year { font-size: 10pt; line-height: 1.45; }
+  .entry { grid-template-columns: 16% 1fr auto; }
+  .city { grid-column: 3; }
+  .entry + .entry, .bibliography li + li { margin-top: 13pt; }
+  .label { font-size: 8pt; }
+  .authors, .summary { margin-top: 4pt; }
+  article { break-inside: avoid; }
+}

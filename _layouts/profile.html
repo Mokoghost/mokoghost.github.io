@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  {% include metadata.html %}
+  {% if page.redirect %}<meta http-equiv="refresh" content="3; url={{ '/' | relative_url }}">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+  <script>
+    try {
+      var theme = localStorage.getItem('profile-theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="signature" href="{{ '/' | relative_url }}" aria-label="Pengyang Xie, home">
+      <svg width="44" height="32" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M1 16C9 16 9 2 16 2S24 30 31 30Q38 30 43 16"/>
+        <path d="M1 16C9 16 9 30 16 30S24 2 31 2Q38 2 43 16"/>
+        <path d="M1 16Q10 2 22 16T43 16M1 16Q10 30 22 16T43 16" opacity=".55"/>
+      </svg>
+      <span lang="zh-Hans">谢朋洋</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}#research">Research</a>
+      <a href="{{ '/' | relative_url }}#background">Background</a>
+      <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
+      <button id="theme" type="button" aria-label="Dark mode" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+          <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer>
+    <span>© {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script>
+    var toggle = document.getElementById('theme');
+    var root = document.documentElement;
+    var media = matchMedia('(prefers-color-scheme: dark)');
+    function syncTheme() {
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : media.matches;
+      toggle.setAttribute('aria-pressed', String(dark));
+    }
+    syncTheme();
+    toggle.hidden = false;
+    media.addEventListener('change', syncTheme);
+    toggle.onclick = function () {
+      root.dataset.theme = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+      syncTheme();
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (e) {}
+    };
+  </script>
+</body>
+</html>
